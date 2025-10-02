@@ -45,22 +45,23 @@ X = np.array(X)
 y = np.array(y)
 
 # LOAD MODEL IF I NEED
-# model = load_model("../MODEL/school.keras")
+model = load_model("../MODEL/school.keras")
 
-model = Sequential([
-    Dense(12, activation='relu', input_shape=(3,)),
-    Dense(8, activation='relu'),
-    Dense(1, activation='sigmoid')
-])
+# model = Sequential([
+#     Dense(12, activation='relu', input_shape=(3,)),
+#     Dense(8, activation='relu'),
+#     Dense(1, activation='sigmoid')
+# ])
 
-model.compile(optimizer=Adam(0.01),
-              loss='binary_crossentropy',
-              metrics=['accuracy'])
+# model.compile(optimizer=Adam(0.01),
+#               loss='binary_crossentropy',
+#               metrics=['accuracy'])
 
+
+
+# model.save('../MODEL/school.keras')
 
 history = model.fit(X, y, epochs=30, batch_size=4, validation_split=0.2)
-model.save('../MODEL/school.keras')
-
 
 print("\n📊 Resultado das previsões:\n")
 for i, entrada in enumerate(X):
