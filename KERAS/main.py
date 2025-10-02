@@ -5,6 +5,7 @@ from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Dense
 from tensorflow.keras.optimizers import Adam
 from tensorflow.keras.models import load_model
+import matplotlib.pyplot as plt
 
 os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
 
@@ -57,8 +58,7 @@ model.compile(optimizer=Adam(0.01),
               metrics=['accuracy'])
 
 
-
-model.fit(X, y, epochs=100, verbose=0)
+history = model.fit(X, y, epochs=30, batch_size=4, validation_split=0.2)
 model.save('../MODEL/school.keras')
 
 
@@ -68,3 +68,22 @@ for i, entrada in enumerate(X):
     pred = model.predict(np.array([entrada]), verbose=0)[0][0]
     status = "Aprovado ✅" if pred >= 0.6 else "Reprovado ❌"
     print(f"Nome: {nome}, Sexo: ({sexo}), Idade: {idade} → {status} ({pred:.2f})")
+
+# PLOTAR
+plt.plot(history.history['loss'], label='Loss - Treino')
+plt.plot(history.history['val_loss'], label='Loss - Validação')
+plt.title('Curva de Perda')
+plt.xlabel('Épocas')
+plt.ylabel('Loss')
+plt.legend()
+plt.grid(True)
+plt.show()
+
+plt.plot(history.history['accuracy'], label='Acurácia - Treino')
+plt.plot(history.history['val_accuracy'], label='Acurácia - Validação')
+plt.title('Curva de Acurácia')
+plt.xlabel('Épocas')
+plt.ylabel('Accuracy')
+plt.legend()
+plt.grid(True)
+plt.show()
