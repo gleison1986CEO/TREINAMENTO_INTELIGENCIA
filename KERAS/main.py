@@ -57,11 +57,11 @@ model = load_model("../MODEL/school.keras")
 #               loss='binary_crossentropy',
 #               metrics=['accuracy'])
 
-
+history = model.fit(X, y, epochs=100, batch_size=4, validation_split=0.2)
 
 # model.save('../MODEL/school.keras')
 
-history = model.fit(X, y, epochs=30, batch_size=4, validation_split=0.2)
+
 
 print("\n📊 Resultado das previsões:\n")
 for i, entrada in enumerate(X):
